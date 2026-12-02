@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="وب‌سایت ما در حال آماده‌سازی است. به‌زودی بازمی‌گردیم.">
+  <title>به‌زودی | نام مجموعه</title>
+
+  <style>
+    /* =========================================================
+       تنظیمات سریع هر مشتری
+       فقط مقادیر این بخش را تغییر دهید.
+       ========================================================= */
+    :root {
+      --page-bg: #f6f7f2;
+      --surface: #ffffff;
+      --ink: #17261f;
+      --muted: #718078;
+      --brand: #174b3d;
+      --brand-deep: #10372e;
+      --accent: #d8ef83;
+      --accent-2: #bedc5c;
+      --line: #e2e8df;
+
+      /* رنگ‌های انیمیشن */
+      --motion-1: #174b3d;
+      --motion-2: #d8ef83;
+      --motion-3: #8eaa50;
+      --motion-4: #a9c7b2;
+
+      --font-fa: "Peyda", "Vazirmatn Local", Tahoma, sans-serif;
+      --font-en: "Manrope Local", Arial, sans-serif;
+    }
+
+    /* فونت‌ها: در صورت وجود پوشه assets/fonts فعال می‌شوند */
+    @font-face {
+      font-family: "Vazirmatn Local";
+      src: url("assets/fonts/vazirmatn-arabic.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Peyda";
+      src: url("assets/fonts/Peyda-Regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Peyda";
+      src: url("assets/fonts/Peyda-SemiBold.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 600 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope Local";
+      src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 28px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(216,239,131,.22), transparent 34%),
+        radial-gradient(ellipse at 88% 88%, rgba(169,199,178,.24), transparent 36%),
+        var(--page-bg);
+      font-family: var(--font-fa);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .ambient {
+      position: fixed;
+      width: 440px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(23,75,61,.07);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: ambient-drift 16s ease-in-out infinite alternate;
+    }
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border: 1px solid rgba(23,75,61,.055);
+      border-radius: 50%;
+    }
+    .ambient::after { inset: 72px; }
+    .ambient.one { top: -285px; right: -210px; }
+    .ambient.two {
+      width: 330px;
+      bottom: -235px;
+      left: -160px;
+      animation-delay: -7s;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 620px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(30px, 6vw, 58px) 24px;
+      animation: page-enter .9s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 42px;
+      margin-bottom: clamp(48px, 9vh, 82px);
+    }
+
+    .brand-logo {
+      display: none;
+      width: auto;
+      max-width: 150px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .brand-name {
+      color: var(--brand);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+
+    /* انیمیشن اختصاصی: چهار قطعه رنگی در یک مدار نرم */
+    .loader-stage {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 38px;
+      isolation: isolate;
+    }
+
+    .loader-glow {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .24;
+      filter: blur(24px);
+      animation: glow-pulse 3.2s ease-in-out infinite;
+    }
+
+    .loader-orbit {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(23,75,61,.09);
+      border-radius: 50%;
+      animation: orbit-turn 12s linear infinite;
+    }
+    .loader-orbit::before,
+    .loader-orbit::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+    .loader-orbit::before { top: 17px; left: 31px; }
+    .loader-orbit::after { right: 12px; bottom: 42px; width: 5px; height: 5px; }
+
+    .loader-core {
+      position: relative;
+      width: 106px;
+      height: 106px;
+      animation: core-breathe 3.2s ease-in-out infinite;
+    }
+
+    .piece {
+      position: absolute;
+      width: 43px;
+      height: 43px;
+      border-radius: 15px 15px 15px 5px;
+      transform-origin: 32px 32px;
+      animation: piece-flow 2.8s cubic-bezier(.65,0,.35,1) infinite;
+      box-shadow: 0 8px 18px rgba(23,75,61,.09);
+    }
+    .piece:nth-child(1) {
+      top: 5px; left: 5px;
+      background: var(--motion-1);
+      animation-delay: 0s;
+    }
+    .piece:nth-child(2) {
+      top: 5px; right: 5px;
+      background: var(--motion-2);
+      animation-delay: -.7s;
+    }
+    .piece:nth-child(3) {
+      right: 5px; bottom: 5px;
+      background: var(--motion-3);
+      animation-delay: -1.4s;
+    }
+    .piece:nth-child(4) {
+      left: 5px; bottom: 5px;
+      background: var(--motion-4);
+      animation-delay: -2.1s;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 15px;
+      color: #789052;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 19px;
+      height: 2px;
+      border-radius: 9px;
+      background: var(--accent-2);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--brand-deep);
+      font-size: clamp(29px, 5.2vw, 43px);
+      line-height: 1.55;
+      font-weight: 850;
+      letter-spacing: -.8px;
+    }
+
+    .description {
+      max-width: 440px;
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: clamp(12px, 2vw, 14px);
+      line-height: 2.25;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 34px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #607066;
+      background: rgba(255,255,255,.62);
+      font-size: 10px;
+      font-weight: 650;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8eaa50;
+      box-shadow: 0 0 0 4px rgba(142,170,80,.13);
+      animation: status-pulse 1.8s ease-in-out infinite;
+    }
+
+    .footer {
+      position: fixed;
+      right: 24px;
+      bottom: 19px;
+      left: 24px;
+      display: flex;
+      justify-content: center;
+      color: #929d95;
+      font-size: 9px;
+      text-align: center;
+    }
+    .footer a {
+      color: var(--brand);
+      font-family: var(--font-en);
+      font-weight: 800;
+      direction: ltr;
+      margin-inline-start: 4px;
+    }
+
+    @keyframes page-enter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes piece-flow {
+      0%, 100% { transform: translate(0,0) rotate(0) scale(1); border-radius: 15px 15px 15px 5px; }
+      25% { transform: translate(9px,-7px) rotate(45deg) scale(.84); border-radius: 50%; }
+      50% { transform: translate(0,0) rotate(90deg) scale(1.05); border-radius: 15px 5px 15px 15px; }
+      75% { transform: translate(-8px,7px) rotate(135deg) scale(.88); border-radius: 50%; }
+    }
+    @keyframes core-breathe {
+      0%, 100% { transform: rotate(0) scale(1); }
+      50% { transform: rotate(12deg) scale(.94); }
+    }
+    @keyframes orbit-turn { to { transform: rotate(360deg); } }
+    @keyframes glow-pulse {
+      0%, 100% { transform: scale(.82); opacity: .17; }
+      50% { transform: scale(1.2); opacity: .32; }
+    }
+    @keyframes status-pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(142,170,80,.10); }
+      50% { box-shadow: 0 0 0 6px rgba(142,170,80,.16); }
+    }
+    @keyframes ambient-drift {
+      from { transform: translate3d(0,0,0) rotate(0); }
+      to { transform: translate3d(-18px,16px,0) rotate(8deg); }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 18px; }
+      .page { padding-inline: 8px; }
+      .brand { margin-bottom: 54px; }
+      .loader-stage { transform: scale(.9); margin-bottom: 25px; }
+      .footer { bottom: 13px; }
+      .ambient.one { right: -300px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient one" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
+
+  <main class="page">
+    <div class="brand">
+      <!-- در صورت داشتن لوگو، آدرس آن را وارد کنید و display را از none به block تغییر دهید -->
+      <!-- <img class="brand-logo" src="assets/logo.png" alt="لوگوی نام مجموعه" style="display:block"> -->
+      <span class="brand-name" id="businessName">نام مجموعه</span>
+    </div>
+
+    <div class="loader-stage" role="img" aria-label="انیمیشن در حال آماده‌سازی">
+      <div class="loader-glow"></div>
+      <div class="loader-orbit"></div>
+      <div class="loader-core">
+        <span class="piece"></span>
+        <span class="piece"></span>
+        <span class="piece"></span>
+        <span class="piece"></span>
+      </div>
+    </div>
+
+    <p class="eyebrow">به‌زودی در دسترس شما</p>
+    <h1 id="headline">چیزی تازه در راه است</h1>
+    <p class="description" id="description">
+      وب‌سایت ما در حال آماده‌سازی است. به‌زودی با تجربه‌ای تازه و کامل‌تر در کنار شما خواهیم بود.
+    </p>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      در حال آماده‌سازی وب‌سایت
+    </div>
+  </main>
+
+  <footer class="footer">
+    طراحی و توسعه با <a href="#" aria-label="WEBDEK">WEBDEK</a>
+  </footer>
+
+  <script>
+    /*
+      شخصی‌سازی سریع:
+      متن‌ها و نام مجموعه را برای هر مشتری تغییر دهید.
+      برای حذف اعتبار WEBDEK، عنصر footer را حذف کنید.
+    */
+    const pageContent = {
+      businessName: "نام مجموعه",
+      title: "به‌زودی | نام مجموعه",
+      headline: "چیزی تازه در راه است",
+      description: "وب‌سایت ما در حال آماده‌سازی است. به‌زودی با تجربه‌ای تازه و کامل‌تر در کنار شما خواهیم بود."
+    };
+
+    document.getElementById("businessName").textContent = pageContent.businessName;
+    document.getElementById("headline").textContent = pageContent.headline;
+    document.getElementById("description").textContent = pageContent.description;
+    document.title = pageContent.title;
+  </script>
+</body>
+</html>
